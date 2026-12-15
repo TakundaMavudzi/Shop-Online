@@ -38,7 +38,8 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SESSION_COOKIE_SECURE = True
 LOGIN_URL = 'login'
-CSRF_TRUSTED_ORIGINS = []
+ALLOWED_HOSTS = ['shop-online-production.up.railway.app', 'https://shop-online-production.up.railway.app']
+CSRF_TRUSTED_ORIGINS = ['shop-online-production.up.railway.app', 'https://shop-online-production.up.railway.app']
 
 
 # Application definition
