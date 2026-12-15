@@ -1,0 +1,177 @@
+[
+{
+  "model": "store.category",
+  "pk": 2,
+  "fields": {
+    "name": "Soccer Boots"
+  }
+},
+{
+  "model": "store.category",
+  "pk": 4,
+  "fields": {
+    "name": "Match Balls"
+  }
+},
+{
+  "model": "store.category",
+  "pk": 5,
+  "fields": {
+    "name": "New Season Jersey"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 2,
+  "fields": {
+    "name": "Adidas CrazyFast",
+    "price": "30.00",
+    "category": 2,
+    "description": "Speed enhanced by ADIDAS",
+    "image": "uploads/products/IMG-20240603-WA0013.jpg",
+    "stock": 19,
+    "is_sale": false,
+    "sale_price": "0.00"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 3,
+  "fields": {
+    "name": "Adidas Messi",
+    "price": "60.00",
+    "category": 2,
+    "description": "Technique made better",
+    "image": "uploads/products/IMG-20250326-WA0062.jpg",
+    "stock": 20,
+    "is_sale": true,
+    "sale_price": "40.00"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 4,
+  "fields": {
+    "name": "Nike AirZoom",
+    "price": "60.00",
+    "category": 2,
+    "description": "Labour boot and power",
+    "image": "uploads/products/IMG-20240603-WA0020.jpg",
+    "stock": 20,
+    "is_sale": false,
+    "sale_price": "0.00"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 5,
+  "fields": {
+    "name": "Nike Phantom",
+    "price": "80.00",
+    "category": 2,
+    "description": "For all skills in turf",
+    "image": "uploads/products/IMG-20250314-WA0013.jpg",
+    "stock": 19,
+    "is_sale": false,
+    "sale_price": "0.00"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 6,
+  "fields": {
+    "name": "Nike Force9",
+    "price": "70.00",
+    "category": 2,
+    "description": "limited edition",
+    "image": "uploads/products/IMG-20250404-WA0042.jpg",
+    "stock": 20,
+    "is_sale": false,
+    "sale_price": "0.00"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 7,
+  "fields": {
+    "name": "Adidas Predator",
+    "price": "100.00",
+    "category": 2,
+    "description": "Latest stock",
+    "image": "uploads/products/IMG-20250404-WA0038.jpg",
+    "stock": 19,
+    "is_sale": false,
+    "sale_price": "0.00"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 8,
+  "fields": {
+    "name": "Puma Future",
+    "price": "80.00",
+    "category": 2,
+    "description": "Future is here",
+    "image": "uploads/products/IMG-20250331-WA0028.jpg",
+    "stock": 20,
+    "is_sale": false,
+    "sale_price": "0.00"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 9,
+  "fields": {
+    "name": "Puma Phartape",
+    "price": "50.00",
+    "category": 2,
+    "description": "Endorsed by Griezman",
+    "image": "uploads/products/IMG-20250328-WA0011.jpg",
+    "stock": 20,
+    "is_sale": false,
+    "sale_price": "0.00"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 10,
+  "fields": {
+    "name": "UCL Ball",
+    "price": "30.00",
+    "category": 4,
+    "description": "Speeding lives inside the game",
+    "image": "uploads/products/IMG-20250325-WA0070.jpg",
+    "stock": 20,
+    "is_sale": false,
+    "sale_price": "0.00"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 11,
+  "fields": {
+    "name": "Qatar  World Cup",
+    "price": "25.00",
+    "category": 4,
+    "description": "All nations round to play",
+    "image": "uploads/products/IMG-20250325-WA0069.jpg",
+    "stock": 18,
+    "is_sale": false,
+    "sale_price": "0.00"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 12,
+  "fields": {
+    "name": "Select  & Tango",
+    "price": "35.00",
+    "category": 4,
+    "description": "All your hard grounds match balls",
+    "image": "uploads/products/IMG-20250326-WA0014.jpg",
+    "stock": 15,
+    "is_sale": false,
+    "sale_price": "0.00"
+  }
+}
+]
