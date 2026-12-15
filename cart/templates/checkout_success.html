@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="container py-5">
+    <h1>Order placed</h1>
+    <p>Thank you. Your order number is {{ order.order_number }}. It is awaiting payment confirmation.</p>
+    <a class="btn btn-primary" href="{% url 'home' %}">Continue shopping</a>
+</main>
+{% endblock %}

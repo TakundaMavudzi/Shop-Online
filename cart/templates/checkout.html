@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-4 text-center text-white">
+        <h1 class="display-5 fw-bolder">Checkout</h1>
+        <p class="lead text-white-50 mb-0">Review your order...</p>
+    </div>
+</header>
+
+<main class="container py-5">
+    <div class="row g-4">
+        <section class="col-lg-7" aria-labelledby="order-summary-heading">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h2 class="h4 mb-0" id="order-summary-heading">Order Summary</h2>
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for item in quote.items %}
+                    <li class="list-group-item d-flex justify-content-between gap-3 py-3">
+                        <div>
+                            <span>{{ item.product.name }}</span>
+                            <span class="text-muted">× {{ item.quantity }}</span>
+                        </div>
+                        <span class="text-nowrap">${{ item.subtotal|floatformat:2 }}</span>
+                    </li>
+                    {% endfor %}
+                    {% if quote.discount %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Discount</span>
+                        <span>-${{ quote.discount|floatformat:2 }}</span>
+                    </li>
+                    {% endif %}
+                    <li class="list-group-item d-flex justify-content-between fw-bold">
+                        <span>Total</span>
+                        <span>${{ quote.total|floatformat:2 }}</span>
+                    </li>
+                </ul>
+                <div class="card-footer bg-white">
+                    <a class="btn btn-outline-secondary" href="{% url 'cart_summary' %}">Update Items</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="col-lg-5" aria-labelledby="shipping-heading">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h2 class="h4 mb-0" id="shipping-heading">Shipping Info</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.non_field_errors }}
+                        {{ form.as_p }}
+                        <button class="btn btn-primary w-100" type="submit">Continue to billing</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}

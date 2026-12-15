@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-4 text-center text-white">
+        <h1 class="display-5 fw-bolder">Billing information</h1>
+        <p class="lead text-white-50 mb-0">Choose how you will pay for your order.</p>
+    </div>
+</header>
+
+<main class="container py-5">
+    <div class="row g-4">
+        <section class="col-lg-7" aria-labelledby="billing-method-heading">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h2 class="h4 mb-0" id="billing-method-heading">Bank payment</h2>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Use ZIPIT through your Zimbabwean bank to make a bank-to-bank transfer.
+                        Complete the transfer only in your bank's official app, website, or branch.
+                    </p>
+                    <p class="text-muted">
+                        This checkout does not process or confirm the transfer. We do not ask for
+                        or store your bank login, PIN, account number, or card information.
+                        Payment instructions and confirmation must be handled separately by the
+                        merchant.
+                    </p>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.non_field_errors }}
+                        {{ form.as_p }}
+                        <button class="btn btn-primary w-100" type="submit">Generate Order</button>
+                    </form>
+                </div>
+            </div>
+            <div class="mt-3">
+                <a class="btn btn-outline-secondary" href="{% url 'checkout' %}">Back to shipping</a>
+            </div>
+        </section>
+
+        <aside class="col-lg-5" aria-labelledby="order-summary-heading">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h2 class="h4 mb-0" id="order-summary-heading">Order Summary</h2>
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for item in quote.items %}
+                    <li class="list-group-item d-flex justify-content-between gap-3 py-3">
+                        <div>
+                            <span>{{ item.product.name }}</span>
+                            <span class="text-muted">× {{ item.quantity }}</span>
+                        </div>
+                        <span class="text-nowrap">${{ item.subtotal|floatformat:2 }}</span>
+                    </li>
+                    {% endfor %}
+                    {% if quote.discount %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Discount</span>
+                        <span>-${{ quote.discount|floatformat:2 }}</span>
+                    </li>
+                    {% endif %}
+                    <li class="list-group-item d-flex justify-content-between fw-bold">
+                        <span>Total</span>
+                        <span>${{ quote.total|floatformat:2 }}</span>
+                    </li>
+                </ul>
+                <div class="card-footer bg-white">
+                    <h3 class="h6">Delivering to</h3>
+                    <p class="mb-0">
+                        {{ shipping_address.shipping_full_name }}<br>
+                        {{ shipping_address.shipping_address1 }}<br>
+                        {{ shipping_address.shipping_city }}, {{ shipping_address.shipping_country }}
+                    </p>
+                </div>
+            </div>
+        </aside>
+    </div>
+</main>
+{% endblock %}

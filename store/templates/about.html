@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Header-->
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">About Us..............</h1>
+                    <p class="lead fw-normal text-white-50 mb-0">Welcome to the shop that have all your soccer boots </p>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="row">
+                <center>
+                    <div class="col-8">
+                    <br/>
+<p align="justify">
+    3.0 INTRODUCTION This chapter presents an in-depth analysis of the current disease surveillance and reporting mechanisms used in Makoni District and offers a comprehensive review of related digital health systems. It establishes the analytical foundation for the proposed RDNS mobile application by evaluating the limitations of WhatsApp-based reporting, comparing existing mobile health tools, and translating these insights into concrete system requirements and models. The chapter also outlines the functional and data flow components of the new system using diagrams and explains how the proposed solution addresses the challenges identified in Chapters 1 and 2.
+3.1 ANALYSIS OF EXISTING SYSTEMS
+Disease surveillance in rural districts like Makoni currently relies heavily on manual reporting processes and unstructured communication channels, particularly WhatsApp. While WhatsApp offers immediate message exchange and multimedia sharing, it lacks the structural rigor necessary for high-quality, validated health data reporting. Photos of handwritten forms shared through WhatsApp often suffer from low resolution, missing metadata, and inconsistent formatting, leading to transcription errors and delayed entries into the DHIS2 national database [1], [2].
+3.1.1 WhatsApp-Based Reporting
+Functionality: - Text/image sharing of disease reports. - Used across health facilities for speed and accessibility.
+Limitations: - No structured data validation. - Susceptible to data loss or misinterpretation. - High reliance on manual transcription into DHIS2. - No audit trails or user authentication.
+Studies in Zimbabwe and Uganda confirm that WhatsApp is a temporary workaround rather than a sustainable solution for national health reporting [3], [4].
+3.1.2 DHIS2 Tracker Capture
+<br/>
+DHIS2 Tracker Capture is a flexible module that supports case-based surveillance. It is widely adopted in LMICs including Zimbabwe, where it has been used for managing tuberculosis, maternal health, and COVID-19 data [5], [6].
+Functionality: - Used for recording patient-level data. - Syncs with the national DHIS2 instance. - Accessible via Android application.
+Limitations: - Requires stable internet connectivity for syncing. - Some Zimbabwean health workers report usability issues on older devices. - Not dedicated to the RDNS alert and validation workflows.
+The Zimbabwean DHIS2 instance is supported through ZimHISP, which oversees system configuration and integration at district and national levels [6]. Despite these supports, system bottlenecks have emerged due to heavy reliance on post-hoc data transcription from unstructured inputs.
+3.1.3 CommCare
+Used widely for community health worker programs and maternal health reporting in countries such as India, Zambia, and Zimbabwe [7].
+Functionality: - Offers custom workflows. - Provides offline capability. - Integrated with back-end analytics.
+Limitations: - Complex setup for rapid deployment. - Requires advanced configuration for disease surveillance. - Licensing costs for premium features.
+3.1.4 Other Related Systems
+•	OpenMRS: Electronic medical record platform with focus on facility-level care [8].
+•	RapidPro: UNICEF-backed SMS platform used for real-time data collection [9].
+•	ODK Collect: Widely used for survey data collection, not tailored to RDNS use [10].
+The above literature underscores the need for a tailored, lightweight solution focused on outbreak notification and reporting in offline-prone, under-resourced rural areas. The RDNS mobile app bridges this gap, particularly by focusing on direct integration with the Zimbabwean DHIS2 environment through RESTful APIs and metadata configuration provided by ZimHISP.
+</p>
+<br/><br/>
+
+                    </div>
+                </center>
+            </div>
+
+        </div>
+
+{% endblock%}
